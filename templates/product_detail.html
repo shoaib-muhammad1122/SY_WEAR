@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-6">
+    <img src="{{ p.image_url or 'https://picsum.photos/seed/j' ~ p.id ~ '/800/520' }}" class="img-fluid rounded-4" alt="{{ p.name }}">
+  </div>
+  <div class="col-md-6">
+    <h2 class="fw-bold">{{ p.name }}</h2>
+    <p class="lead">Rs {{ p.price }}</p>
+    <p>{{ p.description }}</p>
+    <form action="{{ url_for('add_to_cart') }}" method="post" class="row gy-2">
+      <input type="hidden" name="product_id" value="{{ p.id }}">
+      <div class="col-12">
+        <label class="form-label">Size</label>
+        <select name="size" class="form-select" required>
+          {% for s in p.sizes.split(',') %}
+          <option value="{{ s.strip() }}">{{ s.strip() }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-12">
+        <label class="form-label">Quantity</label>
+        <input type="number" name="qty" class="form-control" value="1" min="1" required>
+      </div>
+      <div class="col-12">
+        <button class="btn btn-sy w-100">Add to Cart</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Checkout</h2>
+{% if items %}
+<p class="text-muted">Fill your details and you'll be redirected to WhatsApp to confirm with SY Wear.</p>
+<div class="row g-4">
+  <div class="col-md-7">
+    <div class="card p-4">
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label">Full Name</label>
+          <input type="text" name="name" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Phone</label>
+          <input type="text" name="phone" class="form-control" required value="+92">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Address</label>
+          <textarea name="address" rows="3" class="form-control" required></textarea>
+        </div>
+        <button class="btn btn-sy w-100">Place Order (WhatsApp)</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-5">
+    <div class="card p-3">
+      <h5>Order Summary</h5>
+      <ul class="list-group list-group-flush">
+        {% for it in items %}
+        <li class="list-group-item bg-transparent text-white d-flex justify-content-between">
+          <span>{{ it.product.name }} ({{ it.size }}) × {{ it.qty }}</span>
+          <strong>Rs {{ it.line_total }}</strong>
+        </li>
+        {% endfor %}
+        <li class="list-group-item bg-transparent text-white d-flex justify-content-between">
+          <span>Total</span>
+          <strong>Rs {{ total }}</strong>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% else %}
+<p>Your cart is empty. <a href="{{ url_for('index') }}">Shop now</a>.</p>
+{% endif %}
+{% endblock %}
